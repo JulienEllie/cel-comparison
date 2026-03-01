@@ -2,7 +2,7 @@
 
 A head-to-head comparison of two Rust [CEL (Common Expression Language)](https://cel.dev/) implementations, focused exclusively on **protobuf message input/output** — the primary use case for CEL in production systems.
 
-| | [cel-cxx](https://github.com/anthropics/cel-cxx) | [rscel](https://github.com/1BADragon/rscel) |
+| | [cel-cxx](https://github.com/JulienEllie/cel-cxx) | [rscel](https://github.com/1BADragon/rscel) |
 |---|---|---|
 | Implementation | Rust bindings to [cel-cpp](https://github.com/google/cel-cpp) via cxx FFI | Pure Rust CEL interpreter with bytecode VM |
 | Protobuf input | Serialized bytes (`&[u8]`) | `Box<dyn MessageDyn>` |
@@ -141,6 +141,13 @@ In a real deployment (policy engine, API gateway, event processing):
 2. The hot path is bind + eval, executed per request — this is where cel-cxx's 4-5x speedup compounds
 3. Protobuf I/O is the standard format — cel-cxx handles the full protobuf feature set (repeated, maps, WKTs, output extraction) while rscel only handles singular scalar fields
 
+## Prerequisites
+
+- **Rust stable** (1.80+)
+- **CMake** and a C++17 compiler (cel-cxx builds cel-cpp from source)
+
+cel-cxx is pulled from the [`feat/native-protobuf-support`](https://github.com/JulienEllie/cel-cxx/tree/feat/native-protobuf-support) branch. rscel uses version 1.0.4 from crates.io (the latest version compatible with stable Rust).
+
 ## Running
 
 ```bash
@@ -153,6 +160,8 @@ cargo test --test conformance
 # Run benchmarks
 cargo bench
 ```
+
+Note: the first build will take several minutes as cel-cxx compiles cel-cpp from source via CMake.
 
 ## Project Structure
 

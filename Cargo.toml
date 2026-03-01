@@ -5,8 +5,9 @@ edition = "2021"
 publish = false
 
 [dependencies]
-cel-cxx = { path = "../cel-cxx" }
-rscel = { path = "../rscel/rscel", features = ["protobuf"] }
+cel-cxx = { git = "https://github.com/JulienEllie/cel-cxx.git", branch = "feat/native-protobuf-support" }
+# Note: rscel >=1.0.5 requires nightly Rust. 1.0.4 is the latest stable-compatible release.
+rscel = { version = "=1.0.4", features = ["protobuf"] }
 
 # Protobuf encoding for cel-cxx (bytes-based)
 prost = "0.14"
