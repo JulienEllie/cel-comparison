@@ -1,0 +1,33 @@
+[package]
+name = "cel-comparison"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+[dependencies]
+cel-cxx = { path = "../cel-cxx" }
+rscel = { path = "../rscel/rscel", features = ["protobuf"] }
+
+# Protobuf encoding for cel-cxx (bytes-based)
+prost = "0.14"
+prost-types = "0.14"
+protox = "0.9"
+
+# Protobuf for rscel (MessageDyn-based)
+protobuf = "3.7.2"
+
+# Shared
+chrono = "0.4"
+once_cell = "1"
+
+[build-dependencies]
+prost-build = "0.14"
+protobuf-codegen = "3.7.1"
+protoc-bin-vendored = "3.1.0"
+
+[dev-dependencies]
+criterion = { version = "0.5", features = ["html_reports"] }
+
+[[bench]]
+name = "protobuf"
+harness = false
